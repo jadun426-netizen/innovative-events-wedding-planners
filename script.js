@@ -37,6 +37,11 @@ const serviceGroups = [
         name: "Nadaswara Mangala Vadya",
         album: "https://photos.app.goo.gl/mFZFDvGA6TdusxuF8",
         image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        name: "Shamiyana & Tent Services",
+        album: "https://photos.app.goo.gl/vQoJ2UXwPGyQinWd7",
+        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
       }
     ]
   },
@@ -188,11 +193,6 @@ const serviceGroups = [
         image: "https://assets.mytribe.in/insecure/rs:fill:420:560/f:webp/plain/s3://mytribe-assets-production/9b7dfad2-9a7e-4dc7-af65-a25eb1c3c443"
       },
       {
-        name: "Shamiyana & Tent Services",
-        album: "https://photos.app.goo.gl/vQoJ2UXwPGyQinWd7",
-        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
-      },
-      {
         name: "Half Saree Ceremony",
         album: "https://photos.app.goo.gl/ojbQBAXiiQLw49jh9",
         image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85"
@@ -201,132 +201,155 @@ const serviceGroups = [
   }
 ];
 
+// Main elements
 const root = document.getElementById("serviceGroups");
 const select = document.getElementById("serviceSelect");
 
-// Create individual service cards
+// Create a service card
 function createServiceCard(item) {
-  const a = document.createElement("a");
-  a.className = "service-card";
-  a.href = item.album;
-  a.target = "_blank";
-  a.rel = "noopener";
+  const card = document.createElement("a");
 
-  const img = document.createElement("img");
-  img.src = item.image;
-  img.alt = item.name + " event";
-  img.loading = "lazy";
+  card.className = "service-card";
+  card.href = item.album;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
 
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80";
+  const image = document.createElement("img");
+  image.src = item.image;
+  image.alt = item.name + " event";
+  image.loading = "lazy";
+
+  // Keep the original image if it loads.
+  // If an image URL fails, show a general wedding fallback.
+  image.onerror = function () {
+    image.onerror = null;
+    image.src =
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80";
   };
 
-  const body = document.createElement("div");
-  const h = document.createElement("h4");
-  const arrow = document.createElement("b");
+  const content = document.createElement("div");
 
-  h.textContent = item.name;
+  const heading = document.createElement("h4");
+  heading.textContent = item.name;
+
+  const arrow = document.createElement("b");
   arrow.textContent = "↗";
 
-  body.append(h, arrow);
-  a.append(img, body);
+  content.append(heading, arrow);
+  card.append(image, content);
 
-  return a;
+  return card;
 }
 
-// Add all services to enquiry dropdown
-function addServiceOptions(group) {
-  group.items.forEach(item => {
-    const option = document.createElement("option");
-    option.value = item.name;
-    option.textContent = item.name;
-    select.append(option);
+// Add all services to the enquiry dropdown
+function addServiceOptions() {
+  serviceGroups.forEach(group => {
+    const optgroup = document.createElement("optgroup");
+    optgroup.label = group.category;
+
+    group.items.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item.name;
+      option.textContent = item.name;
+      optgroup.appendChild(option);
+    });
+
+    select.appendChild(optgroup);
   });
 }
 
-// Create clickable category cards
-function createCategoryCard(group) {
+// Create one expandable category
+function createExpandableCategory(group) {
   const section = document.createElement("section");
   section.className = "service-group category-group";
 
-  const categoryCard = document.createElement("button");
-  categoryCard.type = "button";
-  categoryCard.className = "category-card";
-  categoryCard.setAttribute("aria-expanded", "false");
+  // Category button
+  const categoryButton = document.createElement("button");
+  categoryButton.type = "button";
+  categoryButton.className = "category-card";
+  categoryButton.setAttribute("aria-expanded", "false");
 
-  const image = document.createElement("img");
-  image.src = group.items[0].image;
-  image.alt = group.category;
-  image.loading = "lazy";
+  const categoryImage = document.createElement("img");
+  categoryImage.src = group.items[0].image;
+  categoryImage.alt = group.category;
+  categoryImage.loading = "lazy";
 
-  const content = document.createElement("div");
-  content.className = "category-card-content";
+  const categoryContent = document.createElement("div");
+  categoryContent.className = "category-card-content";
 
-  const title = document.createElement("h3");
-  title.textContent = group.category;
+  const categoryTitle = document.createElement("h3");
+  categoryTitle.textContent = group.category;
 
-  const count = document.createElement("p");
-  count.textContent = group.items.length + " services";
+  const categoryCount = document.createElement("p");
+  categoryCount.textContent = group.items.length + " services";
 
   const arrow = document.createElement("span");
   arrow.className = "category-arrow";
-  arrow.textContent = "＋";
+  arrow.textContent = "+";
 
-  content.append(title, count);
-  categoryCard.append(image, content, arrow);
+  categoryContent.append(categoryTitle, categoryCount);
+  categoryButton.append(categoryImage, categoryContent, arrow);
 
+  // Hidden sub-services
   const details = document.createElement("div");
   details.className = "category-details";
   details.hidden = true;
 
-  const head = document.createElement("div");
-  head.className = "group-head";
+  const heading = document.createElement("div");
+  heading.className = "group-head";
 
-  const heading = document.createElement("h3");
-  heading.textContent = group.category;
-  head.append(heading);
+  const headingTitle = document.createElement("h3");
+  headingTitle.textContent = group.category;
+
+  heading.appendChild(headingTitle);
 
   if (group.parentAlbum) {
-    const albumLink = document.createElement("a");
-    albumLink.href = group.parentAlbum;
-    albumLink.target = "_blank";
-    albumLink.rel = "noopener";
-    albumLink.textContent = "View category album ↗";
-    head.append(albumLink);
+    const parentLink = document.createElement("a");
+    parentLink.href = group.parentAlbum;
+    parentLink.target = "_blank";
+    parentLink.rel = "noopener noreferrer";
+    parentLink.textContent = "View category album ↗";
+
+    heading.appendChild(parentLink);
   }
 
   const grid = document.createElement("div");
   grid.className = "service-grid";
 
   group.items.forEach(item => {
-    grid.append(createServiceCard(item));
+    grid.appendChild(createServiceCard(item));
   });
 
-  details.append(head, grid);
+  details.append(heading, grid);
 
-  categoryCard.addEventListener("click", () => {
-    const isOpen = !section.classList.contains("is-open");
+  // Open/close this category
+  categoryButton.addEventListener("click", () => {
+    const currentlyOpen = !details.hidden;
 
-    root.querySelectorAll(".category-group").forEach(other => {
-      other.classList.remove("is-open");
+    // Close both categories before opening another
+    root.querySelectorAll(".category-details").forEach(panel => {
+      panel.hidden = true;
+    });
 
-      const otherDetails = other.querySelector(".category-details");
-      const otherButton = other.querySelector(".category-card");
+    root.querySelectorAll(".category-card").forEach(button => {
+      button.setAttribute("aria-expanded", "false");
 
-      if (otherDetails) otherDetails.hidden = true;
-
-      if (otherButton) {
-        otherButton.setAttribute("aria-expanded", "false");
-        otherButton.querySelector(".category-arrow").textContent = "＋";
+      const buttonArrow = button.querySelector(".category-arrow");
+      if (buttonArrow) {
+        buttonArrow.textContent = "+";
       }
     });
 
-    if (isOpen) {
-      section.classList.add("is-open");
+    root.querySelectorAll(".category-group").forEach(groupSection => {
+      groupSection.classList.remove("is-open");
+    });
+
+    // Open the clicked category if it was closed
+    if (!currentlyOpen) {
       details.hidden = false;
-      categoryCard.setAttribute("aria-expanded", "true");
+      categoryButton.setAttribute("aria-expanded", "true");
       arrow.textContent = "−";
+      section.classList.add("is-open");
 
       details.scrollIntoView({
         behavior: "smooth",
@@ -335,82 +358,98 @@ function createCategoryCard(group) {
     }
   });
 
-  section.append(categoryCard, details);
-  root.append(section);
+  section.append(categoryButton, details);
+  root.appendChild(section);
 }
 
-// Other Services: show main service cards directly
-function createMainServices(group) {
+// Other Services: always show all cards directly
+function createOtherServices(group) {
   const section = document.createElement("section");
-  section.className = "service-group";
+  section.className = "service-group other-services";
 
-  const head = document.createElement("div");
-  head.className = "group-head";
+  const heading = document.createElement("div");
+  heading.className = "group-head";
 
   const title = document.createElement("h3");
   title.textContent = group.category;
-  head.append(title);
+
+  heading.appendChild(title);
 
   const grid = document.createElement("div");
   grid.className = "service-grid";
 
   group.items.forEach(item => {
-    grid.append(createServiceCard(item));
+    grid.appendChild(createServiceCard(item));
   });
 
-  section.append(head, grid);
-  root.append(section);
+  section.append(heading, grid);
+  root.appendChild(section);
 }
 
-// Render all groups
-serviceGroups.forEach(group => {
-  addServiceOptions(group);
+// Render the three main service areas
+function renderServices() {
+  root.innerHTML = "";
 
-  if (group.category === "Other Services") {
-    createMainServices(group);
-  } else {
-    createCategoryCard(group);
-  }
-});
+  serviceGroups.forEach(group => {
+    if (group.category === "Other Services") {
+      // No expandable category for Other Services
+      createOtherServices(group);
+    } else {
+      // Only these two categories are expandable
+      createExpandableCategory(group);
+    }
+  });
+}
+
+// Populate enquiry dropdown and render services
+addServiceOptions();
+renderServices();
 
 // Mobile navigation
 const menu = document.getElementById("menuBtn");
 const nav = document.getElementById("nav");
 
 menu.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menu.setAttribute("aria-expanded", String(open));
+  const isOpen = nav.classList.toggle("open");
+  menu.setAttribute("aria-expanded", String(isOpen));
 });
 
-nav.querySelectorAll("a").forEach(a => {
-  a.addEventListener("click", () => {
+// Close mobile menu after selecting a navigation link
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
     nav.classList.remove("open");
     menu.setAttribute("aria-expanded", "false");
   });
 });
 
 // WhatsApp enquiry form
-document.getElementById("enquiryForm").addEventListener("submit", e => {
-  e.preventDefault();
+document.getElementById("enquiryForm").addEventListener("submit", event => {
+  event.preventDefault();
 
-  const d = new FormData(e.currentTarget);
+  const formData = new FormData(event.currentTarget);
 
-  const msg = [
+  const message = [
     "Hello Innovative Events & Wedding Planners",
-    `Name: ${d.get("name")}`,
-    `Phone: ${d.get("phone")}`,
-    `Service: ${d.get("service")}`,
-    d.get("date") ? `Event date: ${d.get("date")}` : "",
-    d.get("message") ? `Message: ${d.get("message")}` : ""
-  ].filter(Boolean).join("\n");
+    `Name: ${formData.get("name")}`,
+    `Phone: ${formData.get("phone")}`,
+    `Service: ${formData.get("service")}`,
+    formData.get("date")
+      ? `Event date: ${formData.get("date")}`
+      : "",
+    formData.get("message")
+      ? `Message: ${formData.get("message")}`
+      : ""
+  ]
+    .filter(Boolean)
+    .join("\n");
 
-  window.open(
-    "https://wa.me/919632784690?text=" + encodeURIComponent(msg),
-    "_blank",
-    "noopener"
-  );
+  const whatsappURL =
+    "https://wa.me/919632784690?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank", "noopener");
 });
 
-// Current year
+// Automatically update footer year
 document.getElementById("year").textContent =
   new Date().getFullYear();
