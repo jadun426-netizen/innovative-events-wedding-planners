@@ -118,6 +118,7 @@ nav a:hover {
   background-size: cover;
   background-position: center 42%;
   background-repeat: no-repeat;
+  background-attachment: scroll;
 }
 
 .shade {
@@ -168,6 +169,7 @@ h2 em {
   font-size: 11px;
   font-weight: 700;
   border: 1px solid var(--gold);
+  cursor: pointer;
 }
 
 .gold {
@@ -219,6 +221,10 @@ h2 em {
   border-bottom: 1px solid var(--gold);
   font-size: 12px;
   font-weight: 700;
+}
+
+.intro .split > img {
+  object-position: 50% 50%;
 }
 
 /* Founder */
@@ -305,6 +311,7 @@ h2 em {
 }
 
 .service-card {
+  display: block;
   background: #1d1d1d;
   border: 1px solid #ffffff20;
   overflow: hidden;
@@ -317,6 +324,7 @@ h2 em {
 }
 
 .service-card img {
+  display: block;
   width: 100%;
   height: 185px;
   object-fit: cover;
@@ -339,7 +347,11 @@ h2 em {
   color: var(--gold);
 }
 
-/* Clickable category cards */
+/* Two expandable main categories */
+.category-group {
+  margin: 25px 0;
+}
+
 .category-card {
   width: 100%;
   display: flex;
@@ -365,6 +377,7 @@ h2 em {
   width: 130px;
   height: 95px;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .category-card-content {
@@ -394,7 +407,16 @@ h2 em {
 }
 
 .category-details[hidden] {
-  display: none;
+  display: none !important;
+}
+
+/* Other Services - always visible */
+.other-services {
+  margin-top: 55px;
+}
+
+.other-services .group-head {
+  margin-bottom: 20px;
 }
 
 /* Gallery */
@@ -523,6 +545,7 @@ label {
 input,
 select,
 textarea {
+  width: 100%;
   padding: 12px;
   border: 1px solid #554b40;
   background: #201d19;
@@ -564,7 +587,7 @@ footer {
   flex-wrap: wrap;
 }
 
-/* Tablet and mobile */
+/* Tablet */
 @media (max-width: 760px) {
   #menuBtn {
     display: block;
@@ -629,6 +652,7 @@ footer {
   }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
   .service-grid {
     grid-template-columns: 1fr;
@@ -668,17 +692,13 @@ footer {
   .category-arrow {
     padding: 0 5px;
   }
+
+  .group-head h3 {
+    font-size: 20px;
+  }
 }
 
-/* Hero and image refinements */
-.intro .split > img {
-  object-position: 50% 50%;
-}
-
-.hero {
-  background-attachment: scroll;
-}
-
+/* Desktop image positioning */
 @media (min-width: 761px) {
   .hero {
     background-position: center 38%;
