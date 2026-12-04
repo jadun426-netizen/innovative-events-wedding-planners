@@ -6,12 +6,12 @@ const serviceGroups = [
       {
         name: "Chappara",
         album: "https://photos.app.goo.gl/K1zbfK1LZtGV5Yzv5",
-        image: "https://assets.simplotel.com/simplotel/image/upload/w_5000%2Ch_3333/x_577%2Cy_11%2Cw_4018%2Ch_3014%2Cr_0%2Cc_crop/q_80%2Cw_1600%2Cdpr_1%2Cf_auto%2Cfl_progressive%2Cc_limit/gemini-continental/hotel-lawn-35"
+        image: "https://i.pinimg.com/originals/c4/bc/b3/c4bcb3f32f84ff19b5b2834af5d74b01.jpg"
       },
       {
         name: "Home Lightings",
         album: "https://photos.app.goo.gl/Edw4SUfAu4HvukVf9",
-        image: "https://i.pinimg.com/originals/c4/bc/b3/c4bcb3f32f84ff19b5b2834af5d74b01.jpg"
+        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "Haldi",
@@ -41,7 +41,7 @@ const serviceGroups = [
       {
         name: "Passage | Pathway",
         album: "https://photos.app.goo.gl/Zo7dPQ2zjpPgWPot6",
-        image: "https://assets.simplotel.com/simplotel/image/upload/w_5000%2Ch_3333/x_577%2Cy_11%2Cw_4018%2Ch_3014%2Cr_0%2Cc_crop/q_80%2Cw_1600%2Cdpr_1%2Cf_auto%2Cfl_progressive%2Cc_limit/gemini-continental/hotel-lawn-35"
+        image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "Door Decor",
@@ -56,12 +56,12 @@ const serviceGroups = [
       {
         name: "Couples Entry Effects",
         album: "https://photos.app.goo.gl/3ADbe4CSeEWqJVvZ7",
-        image: "https://assets.simplotel.com/simplotel/image/upload/w_5000%2Ch_3333/x_577%2Cy_11%2Cw_4018%2Ch_3014%2Cr_0%2Cc_crop/q_80%2Cw_1600%2Cdpr_1%2Cf_auto%2Cfl_progressive%2Cc_limit/gemini-continental/hotel-lawn-35"
+        image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "Muhurtha Mantapa",
         album: "https://photos.app.goo.gl/cz8AzgTA7x1GyNEN9",
-        image: "https://images.squarespace-cdn.com/content/v1/6976520f3622227be1908b20/e5af619a-bd49-4b50-adca-152491048e35/photo-mee2.jpg"
+        image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "Saptapadi",
@@ -88,7 +88,7 @@ const serviceGroups = [
       {
         name: "Shamiyana & Tent Services",
         album: "https://photos.app.goo.gl/vQoJ2UXwPGyQinWd7",
-        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
+        image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "House Warming",
@@ -103,12 +103,12 @@ const serviceGroups = [
       {
         name: "Engagement",
         album: "https://photos.app.goo.gl/iCxrHkZGEKeRQofB6",
-        image: "https://res.cloudinary.com/liaison-inc/image/upload/f_auto/q_auto%2Cw_1200/v1694101952/content/fash/fash-bride-and-groom-at-Indian-wedding.jpg"
+        image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "Seemantha / Baby Shower",
         album: "https://photos.app.goo.gl/JkNch1U5etDE9tWA9",
-        image: "https://i.pinimg.com/736x/60/dc/c3/60dcc31c3a92fdb0794c9fc4e554eb50.jpg"
+        image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "Entertainment Services",
@@ -123,7 +123,7 @@ const serviceGroups = [
       {
         name: "Outdoor Events",
         album: "https://photos.app.goo.gl/WpWrh5cLHACD4Fzv7",
-        image: "https://assets.simplotel.com/simplotel/image/upload/w_5000%2Ch_3333/x_577%2Cy_11%2Cw_4018%2Ch_3014%2Cr_0%2Cc_crop/q_80%2Cw_1600%2Cdpr_1%2Cf_auto%2Cfl_progressive%2Cc_limit/gemini-continental/hotel-lawn-35"
+        image: "https://images.unsplash.com/photo-1507504031003-b417219a0edde?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "Corporate Events",
@@ -138,7 +138,7 @@ const serviceGroups = [
       {
         name: "Theme Decors",
         album: "https://photos.app.goo.gl/T5YSBusVwRLnuDEF6",
-        image: "https://images.squarespace-cdn.com/content/v1/6976520f3622227be1908b20/e5af619a-bd49-4b50-adca-152491048e35/photo-mee2.jpg"
+        image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=901&q=85"
       },
       {
         name: "Birthday & Anniversary Celebrations",
@@ -157,8 +157,8 @@ const serviceGroups = [
       },
       {
         name: "Wedding & Event Venues",
-        album: "https://photos.app.goo.gl/V8YqnqGtfsMtBz2M6",
-        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
+        album: "https://photos.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=902&q=85",
+        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=902&q=85"
       },
       {
         name: "Bridal & Groom Makeover",
@@ -173,22 +173,22 @@ const serviceGroups = [
       {
         name: "Party & Function Halls",
         album: "https://photos.app.goo.gl/JsviSTLyUGMJzNUv7",
-        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
+        image: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "Dolls & Plate Decor",
         album: "https://photos.app.goo.gl/wAsy1btGga6uFBwm6",
-        image: "https://assets.mytribe.in/insecure/rs:fill:420:560/f:webp/plain/s3://mytribe-assets-production/257b5ef0-e427-4968-902a-e6a91590f361"
+        image: "https://familykraft.in/uploads/7a9f877d01be5f46e1d5ef3c-r1-640.webp"
       },
       {
         name: "Home Part",
         album: "https://photos.app.goo.gl/vSSpG7y8fqsaBe9D7",
-        image: "https://assets.mytribe.in/insecure/rs:fill:420:560/f:webp/plain/s3://mytribe-assets-production/9b7dfad2-9a7e-4dc7-af65-a25eb1c3c443"
+        image: "https://images.unsplash.com/photo-1511578314322-379aub6f?auto=format&fit=crop&w=901&q=85"
       },
       {
         name: "Half Saree Ceremony",
         album: "https://photos.app.goo.gl/ojbQBAXiiQLw49jh9",
-        image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85"
+        image: "https://images-pw.pixieset.com/elementfield/OAwL1Kk/dotmatrixcreatives_0018-e010e3d0-1000.jpg"
       }
     ]
   }
@@ -212,10 +212,11 @@ function createServiceCard(item) {
   image.alt = item.name + " event";
   image.loading = "lazy";
 
+  // Do not show an unrelated image if the original image fails
   image.onerror = function () {
     image.onerror = null;
-    image.src =
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80";
+    image.style.display = "none";
+    card.classList.add("service-image-unavailable");
   };
 
   const content = document.createElement("div");
@@ -234,6 +235,8 @@ function createServiceCard(item) {
 
 // Add all 36 services to the enquiry dropdown
 function addServiceOptions() {
+  select.innerHTML = '<option value="">Select a service</option>';
+
   serviceGroups.forEach(group => {
     const optgroup = document.createElement("optgroup");
     optgroup.label = group.category;
@@ -338,8 +341,7 @@ function createExpandableCategory(group) {
   root.appendChild(section);
 }
 
-// Display all Other Services directly.
-// No separate cards or subcategories are created.
+// Display all Other Services directly
 function createOtherServices(group) {
   const section = document.createElement("section");
   section.className = "service-group other-services";
@@ -428,7 +430,11 @@ document.getElementById("year").textContent =
 // Check service totals in browser console
 console.log("Wedding Management:", serviceGroups[0].items.length);
 console.log("Other Services:", serviceGroups[1].items.length);
+
 console.log(
   "Total services:",
-  serviceGroups.reduce((total, group) => total + group.items.length, 0)
+  serviceGroups.reduce(
+    (total, group) => total + group.items.length,
+    0
+  )
 );
