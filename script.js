@@ -39,18 +39,6 @@ const serviceGroups = [
         image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85"
       },
       {
-        name: "Shamiyana & Tent Services",
-        album: "https://photos.app.goo.gl/vQoJ2UXwPGyQinWd7",
-        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
-      }
-    ]
-  },
-
-  {
-    category: "Wedding Name Boards | Welcome Boards",
-    parentAlbum: "https://photos.app.goo.gl/Wc4e5BeHyM6CLcJj8",
-    items: [
-      {
         name: "Passage | Pathway",
         album: "https://photos.app.goo.gl/Zo7dPQ2zjpPgWPot6",
         image: "https://assets.simplotel.com/simplotel/image/upload/w_5000%2Ch_3333/x_577%2Cy_11%2Cw_4018%2Ch_3014%2Cr_0%2Cc_crop/q_80%2Cw_1600%2Cdpr_1%2Cf_auto%2Cfl_progressive%2Cc_limit/gemini-continental/hotel-lawn-35"
@@ -86,9 +74,21 @@ const serviceGroups = [
         image: "https://assets.mytribe.in/insecure/rs:fill:420:560/f:webp/plain/s3://mytribe-assets-production/4df3d8b7-a94e-4fd3-9f2c-f2987dcec059"
       },
       {
-        name: "Return Gift",
+        name: "Return Gifts",
         album: "https://photos.app.goo.gl/HSTs6BChq7mti7g18",
         image: "https://1.bp.blogspot.com/-IQVth4jkIug/W5viMQqfkzI/AAAAAAAAA80/OHenH-lld3c7DqJqfzwk8cBuS-LbSYh2QCLcBGAs/s1600/IMG-20180504-WA0000.jpg"
+      }
+    ]
+  },
+
+  {
+    category: "Other Services",
+    parentAlbum: null,
+    items: [
+      {
+        name: "Shamiyana & Tent Services",
+        album: "https://photos.app.goo.gl/vQoJ2UXwPGyQinWd7",
+        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
       },
       {
         name: "House Warming",
@@ -129,14 +129,7 @@ const serviceGroups = [
         name: "Corporate Events",
         album: "https://photos.app.goo.gl/kfzQ1xFToMdAZDMV6",
         image: "https://qnfglddkrbgupyelremr.supabase.co/storage/v1/object/public/blog-images/7-surprising-songs-your-corporate-event-needs-2026-03-10T13-13-17.png"
-      }
-    ]
-  },
-
-  {
-    category: "Other Services",
-    parentAlbum: null,
-    items: [
+      },
       {
         name: "Event Management",
         album: "https://photos.app.goo.gl/72BqicZNhdqMwQ6c8",
@@ -205,7 +198,7 @@ const serviceGroups = [
 const root = document.getElementById("serviceGroups");
 const select = document.getElementById("serviceSelect");
 
-// Create a service card
+// Create an individual service card
 function createServiceCard(item) {
   const card = document.createElement("a");
 
@@ -219,8 +212,6 @@ function createServiceCard(item) {
   image.alt = item.name + " event";
   image.loading = "lazy";
 
-  // Keep the original image if it loads.
-  // If an image URL fails, show a general wedding fallback.
   image.onerror = function () {
     image.onerror = null;
     image.src =
@@ -241,7 +232,7 @@ function createServiceCard(item) {
   return card;
 }
 
-// Add all services to the enquiry dropdown
+// Add all 36 services to the enquiry dropdown
 function addServiceOptions() {
   serviceGroups.forEach(group => {
     const optgroup = document.createElement("optgroup");
@@ -249,8 +240,10 @@ function addServiceOptions() {
 
     group.items.forEach(item => {
       const option = document.createElement("option");
+
       option.value = item.name;
       option.textContent = item.name;
+
       optgroup.appendChild(option);
     });
 
@@ -258,12 +251,11 @@ function addServiceOptions() {
   });
 }
 
-// Create one expandable category
+// Create the expandable Wedding Management category
 function createExpandableCategory(group) {
   const section = document.createElement("section");
   section.className = "service-group category-group";
 
-  // Category button
   const categoryButton = document.createElement("button");
   categoryButton.type = "button";
   categoryButton.className = "category-card";
@@ -290,7 +282,6 @@ function createExpandableCategory(group) {
   categoryContent.append(categoryTitle, categoryCount);
   categoryButton.append(categoryImage, categoryContent, arrow);
 
-  // Hidden sub-services
   const details = document.createElement("div");
   details.className = "category-details";
   details.hidden = true;
@@ -305,6 +296,7 @@ function createExpandableCategory(group) {
 
   if (group.parentAlbum) {
     const parentLink = document.createElement("a");
+
     parentLink.href = group.parentAlbum;
     parentLink.target = "_blank";
     parentLink.rel = "noopener noreferrer";
@@ -322,35 +314,19 @@ function createExpandableCategory(group) {
 
   details.append(heading, grid);
 
-  // Open/close this category
   categoryButton.addEventListener("click", () => {
     const currentlyOpen = !details.hidden;
 
-    // Close both categories before opening another
-    root.querySelectorAll(".category-details").forEach(panel => {
-      panel.hidden = true;
-    });
+    details.hidden = currentlyOpen;
 
-    root.querySelectorAll(".category-card").forEach(button => {
-      button.setAttribute("aria-expanded", "false");
+    categoryButton.setAttribute(
+      "aria-expanded",
+      String(!currentlyOpen)
+    );
 
-      const buttonArrow = button.querySelector(".category-arrow");
-      if (buttonArrow) {
-        buttonArrow.textContent = "+";
-      }
-    });
+    arrow.textContent = currentlyOpen ? "+" : "−";
 
-    root.querySelectorAll(".category-group").forEach(groupSection => {
-      groupSection.classList.remove("is-open");
-    });
-
-    // Open the clicked category if it was closed
     if (!currentlyOpen) {
-      details.hidden = false;
-      categoryButton.setAttribute("aria-expanded", "true");
-      arrow.textContent = "−";
-      section.classList.add("is-open");
-
       details.scrollIntoView({
         behavior: "smooth",
         block: "nearest"
@@ -362,7 +338,8 @@ function createExpandableCategory(group) {
   root.appendChild(section);
 }
 
-// Other Services: always show all cards directly
+// Display all Other Services directly.
+// No separate cards or subcategories are created.
 function createOtherServices(group) {
   const section = document.createElement("section");
   section.className = "service-group other-services";
@@ -386,22 +363,15 @@ function createOtherServices(group) {
   root.appendChild(section);
 }
 
-// Render the three main service areas
+// Render exactly two main service sections
 function renderServices() {
   root.innerHTML = "";
 
-  serviceGroups.forEach(group => {
-    if (group.category === "Other Services") {
-      // No expandable category for Other Services
-      createOtherServices(group);
-    } else {
-      // Only these two categories are expandable
-      createExpandableCategory(group);
-    }
-  });
+  createExpandableCategory(serviceGroups[0]);
+  createOtherServices(serviceGroups[1]);
 }
 
-// Populate enquiry dropdown and render services
+// Populate dropdown and render services
 addServiceOptions();
 renderServices();
 
@@ -411,6 +381,7 @@ const nav = document.getElementById("nav");
 
 menu.addEventListener("click", () => {
   const isOpen = nav.classList.toggle("open");
+
   menu.setAttribute("aria-expanded", String(isOpen));
 });
 
@@ -453,3 +424,11 @@ document.getElementById("enquiryForm").addEventListener("submit", event => {
 // Automatically update footer year
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
+// Check service totals in browser console
+console.log("Wedding Management:", serviceGroups[0].items.length);
+console.log("Other Services:", serviceGroups[1].items.length);
+console.log(
+  "Total services:",
+  serviceGroups.reduce((total, group) => total + group.items.length, 0)
+);
