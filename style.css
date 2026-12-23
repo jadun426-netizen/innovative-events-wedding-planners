@@ -709,3 +709,15 @@ footer {
     object-position: 50% 30%;
   }
 }
+
+
+/* FAQ section — matches the existing ivory, charcoal and gold identity */
+.faq{background:var(--ivory);color:var(--charcoal)}
+.faq-list{max-width:850px;margin:0 auto}
+.faq-list details{background:#fff;border:1px solid #e5ddcf;margin:0 0 12px;padding:18px 20px}
+.faq-list summary{cursor:pointer;list-style:none;font-weight:700;color:var(--charcoal);position:relative;padding-right:28px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"+";position:absolute;right:0;top:-2px;color:#987638;font-size:22px}
+.faq-list details[open] summary:after{content:"−"}
+.faq-list details p{margin:12px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:600px){.faq-list details{padding:15px}.faq-list summary{font-size:14px}}
